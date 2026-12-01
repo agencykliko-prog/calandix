@@ -10,6 +10,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../ui/widgets/pressable.dart';
 import '../../../ui/widgets/ui.dart';
 import '../domain/commerce_models.dart';
+import '../../../ui/motion/celebration.dart';
 
 /// Une option de montant (acompte, total, solde…).
 class PayOption {
@@ -67,7 +68,9 @@ class _PaymentSheetState extends State<_PaymentSheet> {
     await Future<void>.delayed(const Duration(milliseconds: 1400));
     if (!mounted) return;
     final r = widget.onPay(widget.options[_option].amount, _method);
-    ProviderScope.containerOf(context).read(soundProvider).play(Sfx.payment);
+    final container = ProviderScope.containerOf(context);
+    container.read(soundProvider).play(Sfx.payment);
+    container.read(celebrationProvider.notifier).fire(Burst.party);
     setState(() {
       _paying = false;
       _receipt = r;

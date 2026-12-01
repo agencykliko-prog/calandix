@@ -52,24 +52,17 @@ class OnboardingScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         SizedBox(height: collageH, child: const _Showcase()),
-                        const SizedBox(height: 10),
-                        Entrance(
-                          index: 7,
-                          child: Text(
-                            'Votre événement dans une seule application'.tr,
-                            textAlign: TextAlign.center,
-                            style: context.text.bodyLarge?.copyWith(
-                              color: context.eventa.muted,
-                            ),
-                          ),
-                        ),
                         const Spacer(),
                         const SizedBox(height: 20),
                         Entrance(
                           index: 8,
-                          child: PillButton(
-                            label: 'Commencez gratuitement'.tr,
-                            onPressed: () => context.push(Routes.signUp),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 320),
+                            child: PillButton(
+                              label: 'Commencez gratuitement'.tr,
+                              height: 48,
+                              onPressed: () => context.push(Routes.signUp),
+                            ),
                           ),
                         ),
                         const SizedBox(height: 14),
@@ -201,24 +194,13 @@ class _Desktop extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 18),
-                          Entrance(
-                            index: 7,
-                            child: Text(
-                              'Votre événement dans une seule application'.tr,
-                              style: context.text.bodyLarge?.copyWith(
-                                fontSize: 19,
-                                height: 1.45,
-                                color: context.eventa.muted,
-                              ),
-                            ),
-                          ),
                           const SizedBox(height: 32),
                           Entrance(
                             index: 8,
                             child: PillButton(
                               label: 'Commencez gratuitement'.tr,
                               expand: false,
+                              height: 48,
                               onPressed: () => context.push(Routes.signUp),
                             ),
                           ),

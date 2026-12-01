@@ -7,6 +7,7 @@ import '../core/prefs/prefs_provider.dart';
 import '../core/sound/sounds.dart';
 import 'router/app_router.dart';
 import '../ui/theme/app_theme.dart';
+import '../ui/motion/celebration.dart';
 
 class EventaApp extends ConsumerWidget {
   const EventaApp({super.key});
@@ -28,6 +29,9 @@ class EventaApp extends ConsumerWidget {
         dragDevices: PointerDeviceKind.values.toSet(),
       ),
       routerConfig: ref.watch(routerProvider),
+      // Confettis des grands moments, au-dessus de tous les écrans.
+      builder: (context, child) =>
+          CelebrationHost(child: child ?? const SizedBox.shrink()),
       locale: en ? const Locale('en', 'US') : const Locale('fr', 'FR'),
       supportedLocales: const [Locale('fr', 'FR'), Locale('en', 'US')],
       localizationsDelegates: const [

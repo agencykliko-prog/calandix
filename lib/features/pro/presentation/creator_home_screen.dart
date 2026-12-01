@@ -17,6 +17,7 @@ import 'pro_hub.dart';
 import 'pro_providers.dart';
 import 'creator_providers.dart';
 import 'requests_screen.dart';
+import '../../../ui/motion/count_up.dart';
 
 /// Accueil Creator : activité commerciale, demandes, prestations, visibilité.
 class CreatorHomeScreen extends ConsumerWidget {
@@ -57,8 +58,9 @@ class CreatorHomeScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 4),
-              Text(
-                fcfa(revenue),
+              CountUp(
+                value: revenue,
+                format: fcfa,
                 style: context.text.displaySmall?.copyWith(
                   fontSize: 32,
                   fontWeight: FontWeight.w800,

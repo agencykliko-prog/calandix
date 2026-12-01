@@ -525,6 +525,8 @@ class HomeHeader extends ConsumerWidget {
         children: [
           Pressable(
             onTap: () => context.go(Routes.account),
+            semanticLabel: 'Mon compte'.tr,
+            focusRadius: BorderRadius.circular(22),
             child: Avatar(
               image: p.photoAsset,
               bytes: p.photoBytes,

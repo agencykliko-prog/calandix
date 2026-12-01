@@ -28,6 +28,7 @@ import 'widgets/budget_overview.dart';
 import 'widgets/guests_panel.dart';
 import 'widgets/team_panel.dart';
 import '../../marketplace/data/vendor_media.dart';
+import '../../../ui/motion/count_up.dart';
 
 class EventDashboardScreen extends ConsumerWidget {
   const EventDashboardScreen({super.key, required this.id});
@@ -605,13 +606,25 @@ class _CountdownPanel extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(
-                countdownLabel(event.date),
-                style: context.text.displaySmall?.copyWith(
-                  color: hue.text,
-                  fontSize: 42,
-                ),
-              ),
+              // Les jours défilent jusqu'au compte exact à l'ouverture.
+              daysUntil(event.date) > 0
+                  ? CountUp(
+                      value: daysUntil(event.date),
+                      from: daysUntil(event.date) + 30,
+                      format: (d) => 'J-{0}'.trf([d]),
+                      duration: const Duration(milliseconds: 900),
+                      style: context.text.displaySmall?.copyWith(
+                        color: hue.text,
+                        fontSize: 42,
+                      ),
+                    )
+                  : Text(
+                      countdownLabel(event.date),
+                      style: context.text.displaySmall?.copyWith(
+                        color: hue.text,
+                        fontSize: 42,
+                      ),
+                    ),
               const SizedBox(width: 10),
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),

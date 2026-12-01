@@ -11,6 +11,7 @@ import '../../../core/models/models.dart';
 import '../../../core/utils/formatters.dart';
 import '../../events/presentation/events_providers.dart';
 import '../domain/commerce_models.dart';
+import '../../../ui/motion/celebration.dart';
 
 // ─── Abonnement ─────────────────────────────────────────────────────────
 
@@ -40,10 +41,10 @@ class PlanNotifier extends Notifier<Plan> {
 
   void _activate(Plan p) {
     state = p;
-    Future<void>.delayed(
-      const Duration(milliseconds: 700),
-      () => ref.read(soundProvider).play(Sfx.premium),
-    );
+    Future<void>.delayed(const Duration(milliseconds: 700), () {
+      ref.read(soundProvider).play(Sfx.premium);
+      ref.read(celebrationProvider.notifier).fire(Burst.party);
+    });
   }
 }
 
@@ -203,10 +204,10 @@ class CreatorSubNotifier extends Notifier<CreatorSubscription?> {
       method: method,
       receipt: receipt,
     );
-    Future<void>.delayed(
-      const Duration(milliseconds: 700),
-      () => ref.read(soundProvider).play(Sfx.premium),
-    );
+    Future<void>.delayed(const Duration(milliseconds: 700), () {
+      ref.read(soundProvider).play(Sfx.premium);
+      ref.read(celebrationProvider.notifier).fire(Burst.party);
+    });
   }
 
   /// Essai gratuit de [trialDays] jours, sans paiement ni carte : Creator et
@@ -542,6 +543,7 @@ class BookingsNotifier extends Notifier<List<Booking>> {
     );
     ref.read(audienceProvider.notifier).track(Metric.booking);
     ref.read(soundProvider).play(Sfx.booking);
+    ref.read(celebrationProvider.notifier).fire(Burst.cheer);
     final events = ref.read(eventsProvider.notifier);
     events.commit(b.eventId, b.vendor.category.budget, b.quote!.subtotal);
     events.upsertVendor(

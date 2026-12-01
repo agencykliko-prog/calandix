@@ -21,6 +21,7 @@ import '../../commerce/domain/commerce_models.dart';
 import '../../commerce/presentation/commerce_providers.dart';
 import '../../premium/presentation/premium_nudge.dart';
 import '../../premium/presentation/paywall.dart';
+import '../../../ui/motion/celebration.dart';
 
 class CreateEventScreen extends ConsumerStatefulWidget {
   const CreateEventScreen({super.key});
@@ -87,6 +88,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
     await Future<void>.delayed(const Duration(milliseconds: 250));
     if (!mounted) return;
     ref.read(soundProvider).play(Sfx.success);
+    ref.read(celebrationProvider.notifier).fire(Burst.party);
     maybeShowPremiumNudge(
       context,
       ref,

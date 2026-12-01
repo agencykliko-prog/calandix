@@ -83,6 +83,7 @@ class PillButton extends StatelessWidget {
     return Pressable(
       onTap: enabled ? onPressed : null,
       haptic: true,
+      semanticLabel: loading ? label : null,
       child: AnimatedOpacity(
         duration: Motion.fast,
         opacity: onPressed == null ? 0.42 : 1,
@@ -124,7 +125,7 @@ class RoundIconButton extends StatelessWidget {
     required this.onTap,
     this.background,
     this.foreground,
-    this.size = 42,
+    this.size = 44,
     this.tooltip,
     this.badge = false,
     this.badgeCount,
@@ -147,6 +148,7 @@ class RoundIconButton extends StatelessWidget {
       onTap: onTap,
       scale: 0.92,
       semanticLabel: tooltip?.tr,
+      focusRadius: BorderRadius.circular(size / 2),
       child: Container(
         width: size,
         height: size,
@@ -174,10 +176,10 @@ class RoundIconButton extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Confetti.coral,
                     borderRadius: BorderRadius.circular(9),
-                    border: Border.all(color: Colors.white, width: 1.5),
+                    border: Border.all(color: background, width: 1.5),
                   ),
                   child: Text(
-                    '$badgeCount',
+                    badgeCount! > 99 ? '99+' : '$badgeCount',
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 10,
@@ -403,7 +405,13 @@ class Panel extends StatelessWidget {
       ),
       child: child,
     );
-    return onTap == null ? box : Pressable(onTap: onTap, child: box);
+    return onTap == null
+        ? box
+        : Pressable(
+            onTap: onTap,
+            focusRadius: BorderRadius.circular(radius),
+            child: box,
+          );
   }
 }
 
@@ -440,7 +448,13 @@ class NightPanel extends StatelessWidget {
       ),
       child: child,
     );
-    return onTap == null ? box : Pressable(onTap: onTap, child: box);
+    return onTap == null
+        ? box
+        : Pressable(
+            onTap: onTap,
+            focusRadius: BorderRadius.circular(radius),
+            child: box,
+          );
   }
 }
 

@@ -211,9 +211,10 @@ class _TimelineRow extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 1),
+          // Coche de 30 pt, zone tactile de 44 pt.
           Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.only(top: 1),
             child: _Check(done: t.done, hue: hue, onTap: onToggle),
           ),
         ],
@@ -240,6 +241,8 @@ class _Check extends StatelessWidget {
   Widget build(BuildContext context) {
     return Pressable(
       scale: 0.88,
+      hitSlop: 7,
+      focusRadius: BorderRadius.circular(15),
       semanticLabel: done ? 'Marquer à faire'.tr : 'Marquer comme terminée'.tr,
       onTap: () {
         HapticFeedback.lightImpact();

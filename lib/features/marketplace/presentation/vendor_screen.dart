@@ -802,20 +802,24 @@ class _QuoteRequestState extends ConsumerState<_QuoteRequest> {
     if (mounted) Navigator.of(context).pop(id);
   }
 
-  Widget _roundBtn(IconData icon, VoidCallback onTap) => Pressable(
-    onTap: onTap,
-    scale: 0.9,
-    child: Container(
-      width: 32,
-      height: 32,
-      decoration: BoxDecoration(
-        color: Confetti.cream,
-        shape: BoxShape.circle,
-        border: Border.all(color: Confetti.line),
-      ),
-      child: Icon(icon, size: 14, color: Confetti.ink),
-    ),
-  );
+  Widget _roundBtn(IconData icon, VoidCallback onTap, String label) =>
+      Pressable(
+        onTap: onTap,
+        scale: 0.9,
+        hitSlop: 6,
+        semanticLabel: label,
+        focusRadius: BorderRadius.circular(16),
+        child: Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: Confetti.cream,
+            shape: BoxShape.circle,
+            border: Border.all(color: Confetti.line),
+          ),
+          child: Icon(icon, size: 14, color: Confetti.ink),
+        ),
+      );
 
   Widget _choice(
     String label, {
@@ -848,9 +852,12 @@ class _QuoteRequestState extends ConsumerState<_QuoteRequest> {
     int max = 20,
     String unit = '',
   }) {
-    Widget b(IconData i, VoidCallback? f) => Pressable(
+    Widget b(IconData i, VoidCallback? f, String label) => Pressable(
       onTap: f,
       scale: 0.9,
+      hitSlop: 6,
+      semanticLabel: label,
+      focusRadius: BorderRadius.circular(16),
       child: Container(
         width: 32,
         height: 32,
@@ -868,7 +875,11 @@ class _QuoteRequestState extends ConsumerState<_QuoteRequest> {
     );
     return Row(
       children: [
-        b(AppIcons.minus, value > min ? () => onChanged(value - 1) : null),
+        b(
+          AppIcons.minus,
+          value > min ? () => onChanged(value - 1) : null,
+          'Diminuer'.tr,
+        ),
         SizedBox(
           width: 56,
           child: Text(
@@ -877,7 +888,11 @@ class _QuoteRequestState extends ConsumerState<_QuoteRequest> {
             style: context.text.titleSmall,
           ),
         ),
-        b(AppIcons.add, value < max ? () => onChanged(value + 1) : null),
+        b(
+          AppIcons.add,
+          value < max ? () => onChanged(value + 1) : null,
+          'Augmenter'.tr,
+        ),
       ],
     );
   }
@@ -987,6 +1002,7 @@ class _QuoteRequestState extends ConsumerState<_QuoteRequest> {
                           _roundBtn(
                             AppIcons.minus,
                             () => _setGuests(_guests.round() - 10),
+                            '10 invités de moins'.tr,
                           ),
                           Expanded(
                             child: TextField(
@@ -1017,6 +1033,7 @@ class _QuoteRequestState extends ConsumerState<_QuoteRequest> {
                           _roundBtn(
                             AppIcons.add,
                             () => _setGuests(_guests.round() + 10),
+                            '10 invités de plus'.tr,
                           ),
                         ],
                       ),

@@ -127,7 +127,7 @@ class AvatarStack extends StatelessWidget {
                 child: Text(
                   '+$extra',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: Confetti.onInk,
                     fontSize: size * 0.34,
                     fontWeight: FontWeight.w700,
                   ),

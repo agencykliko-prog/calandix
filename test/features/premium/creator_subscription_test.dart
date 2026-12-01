@@ -97,6 +97,10 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(c.read(creatorSubProvider)!.cancelled, isTrue);
     expect(find.text('Formule Creator résiliée'), findsOneWidget);
+    // La date affichée change la hauteur du panneau : on amène le bouton
+    // à l'écran avant de le toucher.
+    await tester.ensureVisible(find.text('Réactiver'));
+    await tester.pump();
     await tester.tap(find.text('Réactiver'));
     await tester.pump(const Duration(milliseconds: 600));
     expect(c.read(creatorSubProvider)!.cancelled, isFalse);

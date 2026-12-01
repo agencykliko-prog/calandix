@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/backend.dart';
 import '../../../core/auth/session_provider.dart';
-import '../../../core/sound/sounds.dart';
 import '../data/events_remote.dart';
 import '../data/events_repository.dart';
 import '../../../core/models/models.dart';
@@ -82,8 +81,6 @@ class EventsNotifier extends AsyncNotifier<List<Event>> {
     );
     final t = _taskOf(eventId, taskId);
     if (t == null) return;
-    // Même instant que la coche animée, partout où une tâche se coche.
-    if (t.done) ref.read(soundProvider).play(Sfx.complete);
     _persist((r) => r.saveTask(eventId, t));
   }
 

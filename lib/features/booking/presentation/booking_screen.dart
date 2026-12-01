@@ -469,6 +469,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                       for (var i = 1; i <= 5; i++)
                         Pressable(
                           scale: 0.85,
+                          semanticLabel: 'Noter {0} sur 5'.trf([i]),
                           onTap: () => _n.review(b.id, i),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 4),

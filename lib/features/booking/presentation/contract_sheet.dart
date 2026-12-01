@@ -13,6 +13,7 @@ import '../../../ui/widgets/ui.dart';
 import '../../commerce/domain/commerce_models.dart';
 import '../../commerce/presentation/commerce_providers.dart';
 import '../../pro/presentation/signature_screen.dart';
+import '../../../ui/motion/celebration.dart';
 
 /// Contrat signé par l'organisateur, dans la réservation.
 @immutable
@@ -155,6 +156,7 @@ class _ContractSheetState extends ConsumerState<_ContractSheet> {
             eventId: b.eventId,
           ),
         );
+    ref.read(celebrationProvider.notifier).fire(Burst.cheer);
     if (!mounted) return;
     Navigator.of(context).pop();
     toast(

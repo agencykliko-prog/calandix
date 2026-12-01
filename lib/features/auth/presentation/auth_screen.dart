@@ -1240,10 +1240,10 @@ class PhotoPicker extends StatelessWidget {
                       shape: BoxShape.circle,
                       border: Border.all(color: Confetti.cream, width: 2.5),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       AppIcons.camera,
                       size: 15,
-                      color: Colors.white,
+                      color: Confetti.onInk,
                     ),
                   ),
                 ),

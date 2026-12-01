@@ -209,10 +209,14 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
                     ),
                     _Chevron(
                       icon: AppIcons.chevronLeft,
+                      label: 'Période précédente'.tr,
                       onTap: () => _shift(-1),
                     ),
-                    const SizedBox(width: 4),
-                    _Chevron(icon: AppIcons.chevron, onTap: () => _shift(1)),
+                    _Chevron(
+                      icon: AppIcons.chevron,
+                      label: 'Période suivante'.tr,
+                      onTap: () => _shift(1),
+                    ),
                   ],
                 ),
               ),
@@ -287,11 +291,6 @@ class _PlanningScreenState extends ConsumerState<PlanningScreen> {
                                 onToggle: it.task == null
                                     ? null
                                     : () {
-                                        // Le son de la tâche terminée est
-                                        // joué par la liste des événements.
-                                        if (!it.task!.done) {
-                                          _mascot.currentState?.jump();
-                                        }
                                         ref
                                             .read(eventsProvider.notifier)
                                             .toggleTask(
@@ -397,18 +396,25 @@ class _ViewSwitch extends StatelessWidget {
 }
 
 class _Chevron extends StatelessWidget {
-  const _Chevron({required this.icon, required this.onTap});
+  const _Chevron({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   final IconData icon;
+  final String label;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => Pressable(
     onTap: onTap,
     scale: 0.9,
+    semanticLabel: label,
+    focusRadius: BorderRadius.circular(22),
     child: SizedBox(
-      width: 36,
-      height: 36,
+      width: 44,
+      height: 44,
       child: Icon(icon, size: 18, color: Confetti.ink),
     ),
   );
@@ -708,6 +714,12 @@ class _AgendaRow extends StatelessWidget {
               Pressable(
                 scale: 0.85,
                 onTap: onToggle,
+                // Rond de 24 pt, zone tactile de 44 pt.
+                hitSlop: 10,
+                focusRadius: BorderRadius.circular(12),
+                semanticLabel: done
+                    ? 'Marquer à faire'.tr
+                    : 'Marquer comme terminée'.tr,
                 child: AnimatedContainer(
                   duration: Motion.fast,
                   width: 24,
@@ -721,10 +733,12 @@ class _AgendaRow extends StatelessWidget {
                     ),
                   ),
                   child: done
-                      ? const Icon(
+                      ? Icon(
                           AppIcons.check,
                           size: 13,
-                          color: Colors.white,
+                          // Contraste dans les deux thèmes : l'encre devient
+                          // claire en mode sombre.
+                          color: Confetti.onInk,
                         )
                       : null,
                 ),

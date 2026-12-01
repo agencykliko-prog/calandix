@@ -427,11 +427,7 @@ class CheckRow extends StatelessWidget {
                       ),
                     ),
                     child: value
-                        ? const Icon(
-                            AppIcons.check,
-                            size: 13,
-                            color: Colors.white,
-                          )
+                        ? Icon(AppIcons.check, size: 13, color: Confetti.onInk)
                         : null,
                   ),
                   const SizedBox(width: 12),
