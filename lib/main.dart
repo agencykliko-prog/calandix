@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app/app.dart';
 import 'core/backend/backend.dart';
 import 'core/config/supabase_config.dart';
+import 'core/web/splash.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,4 +23,6 @@ Future<void> main() async {
     debugPrint('Supabase indisponible : $e');
   }
   runApp(const ProviderScope(child: EventaApp()));
+  // L'écran de chargement web part après la première image, pas avant.
+  WidgetsBinding.instance.addPostFrameCallback((_) => hideSplash());
 }

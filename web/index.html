@@ -30,9 +30,11 @@
        octet, pendant que le moteur de l'app se télécharge (utile sur une
        connexion mobile lente). -->
   <style>
-    html, body { margin: 0; height: 100%; background: #fff; }
-    #splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #fff; transition: opacity .4s ease, visibility .4s; }
-    #splash.done { opacity: 0; visibility: hidden; }
+    /* Même fond que l'accueil de l'app (#FAF9FF) : aucun écart de couleur
+       pendant que le moteur prend le relais. */
+    html, body { margin: 0; height: 100%; background: #FAF9FF; }
+    #splash { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: #FAF9FF; }
+    #splash.done { display: none; }
     /* Le symbole seul (96 px sur téléphone, 112 px au-delà). Les trois
        cartes arrivent l'une après l'autre, puis le symbole respire
        doucement tant que l'app charge. */

@@ -19,11 +19,18 @@ _flutter.loader.load({
   onEntrypointLoaded: async (engineInitializer) => {
     const appRunner = await engineInitializer.initializeEngine();
     await appRunner.runApp();
-    // L'app est prête : l'écran de chargement s'efface.
-    const splash = document.getElementById('splash');
-    if (splash) {
-      splash.classList.add('done');
-      setTimeout(() => splash.remove(), 500);
-    }
   },
 });
+
+// L'app appelle cxHideSplash après sa première image (lib/core/web/splash.dart).
+// L'écran de chargement part alors d'un coup, sans fondu : un fondu
+// au-dessus du canevas laissait voir, sur téléphone, une mosaïque de
+// rectangles blancs.
+window.cxHideSplash = () => {
+  requestAnimationFrame(() => {
+    const splash = document.getElementById('splash');
+    if (splash) splash.remove();
+  });
+};
+// Filet de sécurité si l'app ne prévient pas.
+setTimeout(() => window.cxHideSplash(), 15000);
